@@ -1,6 +1,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
+
+double harvensine(double lat1, double lon1, double lat2, double lon2) {
+    
+    // distance between latitudes
+    // and longitudes
+    double dLat = (lat2 - lat1) * M_PI / 180.0;
+    double dLon = (lon2 - lon1) * M_PI / 180.0;
+
+    // convert to radians
+    lat1 = (lat1) * M_PI / 180.0;
+    lat2 = (lat2) * M_PI / 180.0;
+
+    // apply formulae
+    double a = pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(lat1) * cos(lat2);
+    double rad = 6371000; //earth rad in kms
+    double c = 2 * asin(sqrt(a));
+    
+    return rad * c;
+}
 
 int parse_location(const char *json, double *lat, double *lon) {
 
@@ -61,6 +81,13 @@ int main() {
 
     printf("Parsed Latitude : %f\n", lat);
     printf("Parsed Longitude : %f\n", lon);
+
+    //hard coded lat logn to test harvensine
+    double lat1 = 12.8611363, long1 = 77.6620978;
+    double lat2 = 12.8612363, long2 = 77.6621978;
+
+    double d = harvensine(lat1, long1, lat2, long2);
+    printf("The distance is %.2f meters.\n", d);
 
     return 0;
 }
